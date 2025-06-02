@@ -1,0 +1,419 @@
+Reading machine: 1RB1RA_1LC0RF_---0LD_0LE0LB_1LF1LE_1RA0LE
+
+Critical state = C
+Direction: LEFT
+Adder states: E -> F -> A
+Unary Escape: loop(A) -> B
+Toggle loop:
+    100: B -> F -> A
+    11: B -> F -> E
+    0: B -> C
+PARITY LOOP: B -> C -> D
+This machine should halt at a = 3k + 1 and 3k + 2
+
+---------- MATH RULES ----------
+START = A(3, 2^1 - 1, 0) at step 23
+A(3k, 2^n - 1, 0) -> A(3, 2^1 - 1, n + 2k + 0)
+A(3k + 1, 2^n - 1, 0) -> HALT
+A(3k + 2, 2^n - 1, 0) -> HALT
+A(a, 2^n - 1, c) -> A(a + 2^n (4(4^c - 1)/3) - 3c, 2^{n+2c} - 1, 0)
+
+---------- RULE EVALUATION ----------
+START = A(3, 2^1 - 1, 0)
+A(3, 2^1 - 1, 0) -> A(3, 2^1 - 1, 3) -> A(162, 2^7 - 1, 0)    (mod 6377292)
+A(162, 2^7 - 1, 0) -> A(3, 2^1 - 1, 115) -> A(408710, 2^231 - 1, 0)    (mod 708588)
+ -> HALT
+
+---------------------------------------------------------
+Reading machine: 1RB0RE_1LC0RF_1LD1LC_1RA0LB_---0RD_1RB1RF
+
+Critical state = E
+Direction: RIGHT
+Adder states: F -> B -> C
+Unary Escape: loop(C) -> D
+Toggle loop:
+    100: D -> B -> C
+    11: D -> B -> F
+    0: D -> A
+PARITY LOOP: D -> A -> E
+This machine should halt at a = 3k
+
+---------- MATH RULES ----------
+START = A(17, 2^4 - 1, 0) at step 302
+A(3k, 2^n - 1, 0) -> HALT
+A(3k + 1, 2^n - 1, 0) -> A(3, 2^0 - 1, n + 2k + 1)
+A(3k + 2, 2^n - 1, 0) -> A(3, 2^0 - 1, n + 2k + 2)
+A(a, 2^n - 1, c) -> A(a + 2^n (4(4^c - 1)/3) - 3c, 2^{n+2c} - 1, 0)
+
+---------- RULE EVALUATION ----------
+START = A(17, 2^4 - 1, 0)
+A(17, 2^4 - 1, 0) -> A(3, 2^0 - 1, 16) -> A(6192091, 2^32 - 1, 0)    (mod 6377292)
+A(6192091, 2^32 - 1, 0) -> A(3, 2^0 - 1, 2002329) -> A(508908, 2^461718 - 1, 0)    (mod 708588)
+ -> HALT
+
+---------------------------------------------------------
+Reading machine: 1RB0LF_1RC1RB_1LD0RA_0RF0LE_---0LC_1LA1LF
+
+Critical state = E
+Direction: LEFT
+Adder states: F -> A -> B
+Unary Escape: loop(B) -> C
+Toggle loop:
+    100: C -> A -> B
+    11: C -> A -> F
+    0: C -> D
+PARITY LOOP: C -> D -> E
+This machine should halt at a = 3k
+
+---------- MATH RULES ----------
+START = A(4, 2^2 - 1, 0) at step 41
+A(3k, 2^n - 1, 0) -> HALT
+A(3k + 1, 2^n - 1, 0) -> A(3, 2^0 - 1, n + 2k + 1)
+A(3k + 2, 2^n - 1, 0) -> A(3, 2^0 - 1, n + 2k + 2)
+A(a, 2^n - 1, c) -> A(a + 2^n (4(4^c - 1)/3) - 3c, 2^{n+2c} - 1, 0)
+
+---------- RULE EVALUATION ----------
+START = A(4, 2^2 - 1, 0)
+A(4, 2^2 - 1, 0) -> A(3, 2^0 - 1, 5) -> A(1352, 2^10 - 1, 0)    (mod 6377292)
+A(1352, 2^10 - 1, 0) -> A(3, 2^0 - 1, 912) -> A(258351, 2^1824 - 1, 0)    (mod 708588)
+ -> HALT
+
+---------------------------------------------------------
+Reading machine: 1RB0LF_1RC1RB_1LD0RA_0RA0LE_---0LC_1LA1LF
+
+Critical state = E
+Direction: LEFT
+Adder states: F -> A -> B
+Unary Escape: loop(B) -> C
+Toggle loop:
+    100: C -> A -> B
+    11: C -> A -> F
+    0: C -> D
+PARITY LOOP: C -> D -> E
+This machine should halt at a = 3k
+
+---------- MATH RULES ----------
+START = A(37, 2^5 - 1, 0) at step 1009
+A(3k, 2^n - 1, 0) -> HALT
+A(3k + 1, 2^n - 1, 0) -> A(10, 2^3 - 1, n + 2k + -2)
+A(3k + 2, 2^n - 1, 0) -> A(10, 2^3 - 1, n + 2k + -1)
+A(a, 2^n - 1, c) -> A(a + 2^n (4(4^c - 1)/3) - 3c, 2^{n+2c} - 1, 0)
+
+---------- RULE EVALUATION ----------
+START = A(37, 2^5 - 1, 0)
+A(37, 2^5 - 1, 0) -> A(10, 2^3 - 1, 27) -> A(4571461, 2^57 - 1, 0)    (mod 6377292)
+A(4571461, 2^57 - 1, 0) -> A(10, 2^3 - 1, 921931) -> A(284541, 2^426689 - 1, 0)    (mod 708588)
+ -> HALT
+
+---------------------------------------------------------
+Reading machine: 1RB0LF_1LC1LB_1RD0LB_1RE1RD_1LA0RC_---0LE
+
+Critical state = F
+Direction: LEFT
+Adder states: B -> C -> D
+Unary Escape: loop(D) -> E
+Toggle loop:
+    100: E -> C -> D
+    11: E -> C -> B
+    0: E -> A
+PARITY LOOP: E -> A -> F
+This machine should halt at a = 3k
+
+---------- MATH RULES ----------
+START = A(2, 2^1 - 1, 0) at step 6
+A(3k, 2^n - 1, 0) -> HALT
+A(3k + 1, 2^n - 1, 0) -> A(4, 2^0 - 1, n + 2k + 1)
+A(3k + 2, 2^n - 1, 0) -> A(4, 2^0 - 1, n + 2k + 2)
+A(a, 2^n - 1, c) -> A(a + 2^n (4(4^c - 1)/3) - 3c, 2^{n+2c} - 1, 0)
+
+---------- RULE EVALUATION ----------
+START = A(2, 2^1 - 1, 0)
+A(2, 2^1 - 1, 0) -> A(4, 2^0 - 1, 3) -> A(79, 2^6 - 1, 0)    (mod 6377292)
+A(79, 2^6 - 1, 0) -> A(4, 2^0 - 1, 59) -> A(679539, 2^118 - 1, 0)    (mod 708588)
+ -> HALT
+
+---------------------------------------------------------
+Reading machine: 1RB0LF_1RC1RB_1LD0RA_1RA0LE_---0LC_1LA1LF
+
+Critical state = E
+Direction: LEFT
+Adder states: F -> A -> B
+Unary Escape: loop(B) -> C
+Toggle loop:
+    100: C -> A -> B
+    11: C -> A -> F
+    0: C -> D
+PARITY LOOP: C -> D -> E
+This machine should halt at a = 3k
+
+---------- MATH RULES ----------
+START = A(173, 2^7 - 1, 0) at step 16353
+A(3k, 2^n - 1, 0) -> HALT
+A(3k + 1, 2^n - 1, 0) -> A(34, 2^4 - 1, n + 2k + -3)
+A(3k + 2, 2^n - 1, 0) -> A(34, 2^4 - 1, n + 2k + -2)
+A(a, 2^n - 1, c) -> A(a + 2^n (4(4^c - 1)/3) - 3c, 2^{n+2c} - 1, 0)
+
+---------- RULE EVALUATION ----------
+START = A(173, 2^7 - 1, 0)
+A(173, 2^7 - 1, 0) -> A(34, 2^4 - 1, 119) -> A(2318361, 2^242 - 1, 0)    (mod 6377292)
+ -> HALT
+
+---------------------------------------------------------
+Reading machine: 1RB0LE_1LC0RD_1LA1LC_---0RA_1LC0RF_1RE1RF
+
+Critical state = D
+Direction: RIGHT
+Adder states: F -> E -> C
+Unary Escape: loop(C) -> A
+Toggle loop:
+    100: A -> E -> C
+    11: A -> E -> F
+    0: A -> B
+PARITY LOOP: A -> B -> D
+This machine should halt at a = 3k
+
+---------- MATH RULES ----------
+START = A(8, 2^3 - 1, 0) at step 121
+A(3k, 2^n - 1, 0) -> HALT
+A(3k + 1, 2^n - 1, 0) -> A(3, 2^1 - 1, n + 2k + 0)
+A(3k + 2, 2^n - 1, 0) -> A(3, 2^1 - 1, n + 2k + 1)
+A(a, 2^n - 1, c) -> A(a + 2^n (4(4^c - 1)/3) - 3c, 2^{n+2c} - 1, 0)
+
+---------- RULE EVALUATION ----------
+START = A(8, 2^3 - 1, 0)
+A(8, 2^3 - 1, 0) -> A(3, 2^1 - 1, 8) -> A(174739, 2^17 - 1, 0)    (mod 6377292)
+A(174739, 2^17 - 1, 0) -> A(3, 2^1 - 1, 116509) -> A(350888, 2^233019 - 1, 0)    (mod 708588)
+A(350888, 2^233019 - 1, 0) -> A(3, 2^1 - 1, 230748) -> A(28023, 2^67837 - 1, 0)    (mod 78732)
+ -> HALT
+
+---------------------------------------------------------
+Reading machine: 1RB0LF_1RC1RB_1LD0RA_1LA0LE_---0LC_1LA1LF
+
+Critical state = E
+Direction: LEFT
+Adder states: F -> A -> B
+Unary Escape: loop(B) -> C
+Toggle loop:
+    100: C -> A -> B
+    11: C -> A -> F
+    0: C -> D
+PARITY LOOP: C -> D -> E
+This machine should halt at a = 3k
+
+---------- MATH RULES ----------
+START = A(4, 2^2 - 1, 0) at step 39
+A(3k, 2^n - 1, 0) -> HALT
+A(3k + 1, 2^n - 1, 0) -> A(3, 2^0 - 1, n + 2k + 1)
+A(3k + 2, 2^n - 1, 0) -> A(3, 2^0 - 1, n + 2k + 2)
+A(a, 2^n - 1, c) -> A(a + 2^n (4(4^c - 1)/3) - 3c, 2^{n+2c} - 1, 0)
+
+---------- RULE EVALUATION ----------
+START = A(4, 2^2 - 1, 0)
+A(4, 2^2 - 1, 0) -> A(3, 2^0 - 1, 5) -> A(1352, 2^10 - 1, 0)    (mod 6377292)
+A(1352, 2^10 - 1, 0) -> A(3, 2^0 - 1, 912) -> A(258351, 2^1824 - 1, 0)    (mod 708588)
+ -> HALT
+
+---------------------------------------------------------
+Reading machine: 1RB0LD_1RC0RF_1RD1RC_1LE0RC_1LA1LE_---0RA
+
+Critical state = F
+Direction: RIGHT
+Adder states: C -> D -> E
+Unary Escape: loop(E) -> A
+Toggle loop:
+    100: A -> D -> E
+    11: A -> D -> C
+    0: A -> B
+PARITY LOOP: A -> B -> F
+This machine should halt at a = 3k
+
+---------- MATH RULES ----------
+START = A(4, 2^0 - 1, 0) at step 5
+A(3k, 2^n - 1, 0) -> HALT
+A(3k + 1, 2^n - 1, 0) -> A(4, 2^0 - 1, n + 2k + 1)
+A(3k + 2, 2^n - 1, 0) -> A(4, 2^0 - 1, n + 2k + 2)
+A(a, 2^n - 1, c) -> A(a + 2^n (4(4^c - 1)/3) - 3c, 2^{n+2c} - 1, 0)
+
+---------- RULE EVALUATION ----------
+START = A(4, 2^0 - 1, 0)
+A(4, 2^0 - 1, 0) -> A(4, 2^0 - 1, 3) -> A(79, 2^6 - 1, 0)    (mod 6377292)
+A(79, 2^6 - 1, 0) -> A(4, 2^0 - 1, 59) -> A(679539, 2^118 - 1, 0)    (mod 708588)
+ -> HALT
+
+---------------------------------------------------------
+Reading machine: 1RB0LF_1RC1RB_1LD0RA_1RF0LE_---0LC_1LA1LF
+
+Critical state = E
+Direction: LEFT
+Adder states: F -> A -> B
+Unary Escape: loop(B) -> C
+Toggle loop:
+    100: C -> A -> B
+    11: C -> A -> F
+    0: C -> D
+PARITY LOOP: C -> D -> E
+This machine should halt at a = 3k
+
+---------- MATH RULES ----------
+START = A(5, 2^2 - 1, 0) at step 47
+A(3k, 2^n - 1, 0) -> HALT
+A(3k + 1, 2^n - 1, 0) -> A(4, 2^0 - 1, n + 2k + 1)
+A(3k + 2, 2^n - 1, 0) -> A(4, 2^0 - 1, n + 2k + 2)
+A(a, 2^n - 1, c) -> A(a + 2^n (4(4^c - 1)/3) - 3c, 2^{n+2c} - 1, 0)
+
+---------- RULE EVALUATION ----------
+START = A(5, 2^2 - 1, 0)
+A(5, 2^2 - 1, 0) -> A(4, 2^0 - 1, 6) -> A(5446, 2^12 - 1, 0)    (mod 6377292)
+A(5446, 2^12 - 1, 0) -> A(4, 2^0 - 1, 3643) -> A(195563, 2^7286 - 1, 0)    (mod 708588)
+A(195563, 2^7286 - 1, 0) -> A(4, 2^0 - 1, 137662) -> A(72002, 2^39128 - 1, 0)    (mod 78732)
+A(72002, 2^39128 - 1, 0) -> A(4, 2^0 - 1, 8398) -> A(7430, 2^8048 - 1, 0)    (mod 8748)
+A(7430, 2^8048 - 1, 0) -> A(4, 2^0 - 1, 1338) -> A(838, 2^732 - 1, 0)    (mod 972)
+A(838, 2^732 - 1, 0) -> A(4, 2^0 - 1, 319) -> A(107, 2^98 - 1, 0)    (mod 108)
+A(107, 2^98 - 1, 0) -> A(4, 2^0 - 1, 26) -> A(6, 2^4 - 1, 0)    (mod 12)
+ -> HALT
+
+---------------------------------------------------------
+Reading machine: 1RB0LD_1RC0RF_1LA1LC_1LC0RE_1RD1RE_---0RA
+
+Critical state = F
+Direction: RIGHT
+Adder states: E -> D -> C
+Unary Escape: loop(C) -> A
+Toggle loop:
+    100: A -> D -> C
+    11: A -> D -> E
+    0: A -> B
+PARITY LOOP: A -> B -> F
+This machine should halt at a = 3k
+
+---------- MATH RULES ----------
+START = A(2, 2^1 - 1, 0) at step 10
+A(3k, 2^n - 1, 0) -> HALT
+A(3k + 1, 2^n - 1, 0) -> A(5, 2^2 - 1, n + 2k + 0)
+A(3k + 2, 2^n - 1, 0) -> A(5, 2^2 - 1, n + 2k + 1)
+A(a, 2^n - 1, c) -> A(a + 2^n (4(4^c - 1)/3) - 3c, 2^{n+2c} - 1, 0)
+
+---------- RULE EVALUATION ----------
+START = A(2, 2^1 - 1, 0)
+A(2, 2^1 - 1, 0) -> A(5, 2^2 - 1, 2) -> A(79, 2^6 - 1, 0)    (mod 6377292)
+A(79, 2^6 - 1, 0) -> A(5, 2^2 - 1, 58) -> A(679539, 2^118 - 1, 0)    (mod 708588)
+ -> HALT
+
+---------------------------------------------------------
+Reading machine: 1RB1RA_1LC0RA_1LD1LC_1RE0LB_0LA0RF_---0RD
+
+Critical state = F
+Direction: RIGHT
+Adder states: A -> B -> C
+Unary Escape: loop(C) -> D
+Toggle loop:
+    100: D -> B -> C
+    11: D -> B -> A
+    0: D -> E
+PARITY LOOP: D -> E -> F
+This machine should halt at a = 3k
+
+---------- MATH RULES ----------
+START = A(17, 2^4 - 1, 0) at step 304
+A(3k, 2^n - 1, 0) -> HALT
+A(3k + 1, 2^n - 1, 0) -> A(3, 2^0 - 1, n + 2k + 1)
+A(3k + 2, 2^n - 1, 0) -> A(3, 2^0 - 1, n + 2k + 2)
+A(a, 2^n - 1, c) -> A(a + 2^n (4(4^c - 1)/3) - 3c, 2^{n+2c} - 1, 0)
+
+---------- RULE EVALUATION ----------
+START = A(17, 2^4 - 1, 0)
+A(17, 2^4 - 1, 0) -> A(3, 2^0 - 1, 16) -> A(6192091, 2^32 - 1, 0)    (mod 6377292)
+A(6192091, 2^32 - 1, 0) -> A(3, 2^0 - 1, 2002329) -> A(508908, 2^461718 - 1, 0)    (mod 708588)
+ -> HALT
+
+---------------------------------------------------------
+Reading machine: 1RB0LC_0LC0RF_1LE0RD_1RC1RD_1LA1LE_---0RA
+
+Critical state = F
+Direction: RIGHT
+Adder states: D -> C -> E
+Unary Escape: loop(E) -> A
+Toggle loop:
+    100: A -> C -> E
+    11: A -> C -> D
+    0: A -> B
+PARITY LOOP: A -> B -> F
+This machine should halt at a = 3k
+
+---------- MATH RULES ----------
+START = A(2, 2^0 - 1, 0) at step 6
+A(3k, 2^n - 1, 0) -> HALT
+A(3k + 1, 2^n - 1, 0) -> A(10, 2^3 - 1, n + 2k + -2)
+A(3k + 2, 2^n - 1, 0) -> A(10, 2^3 - 1, n + 2k + -1)
+A(a, 2^n - 1, c) -> A(a + 2^n (4(4^c - 1)/3) - 3c, 2^{n+2c} - 1, 0)
+
+---------- RULE EVALUATION ----------
+START = A(2, 2^0 - 1, 0)
+A(2, 2^0 - 1, 0) -> A(10, 2^3 - 1, -1) -> A(13, 2^1 - 1, 0)    (mod 6377292)
+A(13, 2^1 - 1, 0) -> A(10, 2^3 - 1, 7) -> A(174741, 2^17 - 1, 0)    (mod 708588)
+ -> HALT
+
+---------------------------------------------------------
+Reading machine: 1RB0LF_1RC1RB_1LD0RA_1LB0LE_---0LC_1LA1LF
+
+Critical state = E
+Direction: LEFT
+Adder states: F -> A -> B
+Unary Escape: loop(B) -> C
+Toggle loop:
+    100: C -> A -> B
+    11: C -> A -> F
+    0: C -> D
+PARITY LOOP: C -> D -> E
+This machine should halt at a = 3k
+
+---------- MATH RULES ----------
+START = A(5, 2^2 - 1, 0) at step 57
+A(3k, 2^n - 1, 0) -> HALT
+A(3k + 1, 2^n - 1, 0) -> A(5, 2^2 - 1, n + 2k + 0)
+A(3k + 2, 2^n - 1, 0) -> A(5, 2^2 - 1, n + 2k + 1)
+A(a, 2^n - 1, c) -> A(a + 2^n (4(4^c - 1)/3) - 3c, 2^{n+2c} - 1, 0)
+
+---------- RULE EVALUATION ----------
+START = A(5, 2^2 - 1, 0)
+A(5, 2^2 - 1, 0) -> A(5, 2^2 - 1, 5) -> A(5446, 2^12 - 1, 0)    (mod 6377292)
+A(5446, 2^12 - 1, 0) -> A(5, 2^2 - 1, 3642) -> A(195563, 2^7286 - 1, 0)    (mod 708588)
+A(195563, 2^7286 - 1, 0) -> A(5, 2^2 - 1, 137661) -> A(72002, 2^39128 - 1, 0)    (mod 78732)
+A(72002, 2^39128 - 1, 0) -> A(5, 2^2 - 1, 8397) -> A(7430, 2^8048 - 1, 0)    (mod 8748)
+A(7430, 2^8048 - 1, 0) -> A(5, 2^2 - 1, 1337) -> A(838, 2^732 - 1, 0)    (mod 972)
+A(838, 2^732 - 1, 0) -> A(5, 2^2 - 1, 318) -> A(107, 2^98 - 1, 0)    (mod 108)
+A(107, 2^98 - 1, 0) -> A(5, 2^2 - 1, 25) -> A(6, 2^4 - 1, 0)    (mod 12)
+ -> HALT
+
+---------------------------------------------------------
+Reading machine: 1RB0LF_1RC1RB_1LD0RA_1LF0LE_---0LC_1LA1LF
+Critical state = E
+Direction: LEFT
+Adder states: F -> A -> B
+Unary Escape: loop(B) -> C
+Toggle loop:
+    100: C -> A -> B
+    11: C -> A -> F
+    0: C -> D
+PARITY LOOP: C -> D -> E
+This machine should halt at a = 3k
+
+---------- MATH RULES ----------
+START = A(5, 2^2 - 1, 0) at step 45
+A(3k, 2^n - 1, 0) -> HALT
+A(3k + 1, 2^n - 1, 0) -> A(4, 2^0 - 1, n + 2k + 1)
+A(3k + 2, 2^n - 1, 0) -> A(4, 2^0 - 1, n + 2k + 2)
+A(a, 2^n - 1, c) -> A(a + 2^n (4(4^c - 1)/3) - 3c, 2^{n+2c} - 1, 0)
+
+---------- RULE EVALUATION ----------
+START = A(5, 2^2 - 1, 0)
+A(5, 2^2 - 1, 0) -> A(4, 2^0 - 1, 6) -> A(5446, 2^12 - 1, 0)    (mod 6377292)
+A(5446, 2^12 - 1, 0) -> A(4, 2^0 - 1, 3643) -> A(195563, 2^7286 - 1, 0)    (mod 708588)
+A(195563, 2^7286 - 1, 0) -> A(4, 2^0 - 1, 137662) -> A(72002, 2^39128 - 1, 0)    (mod 78732)
+A(72002, 2^39128 - 1, 0) -> A(4, 2^0 - 1, 8398) -> A(7430, 2^8048 - 1, 0)    (mod 8748)
+A(7430, 2^8048 - 1, 0) -> A(4, 2^0 - 1, 1338) -> A(838, 2^732 - 1, 0)    (mod 972)
+A(838, 2^732 - 1, 0) -> A(4, 2^0 - 1, 319) -> A(107, 2^98 - 1, 0)    (mod 108)
+A(107, 2^98 - 1, 0) -> A(4, 2^0 - 1, 26) -> A(6, 2^4 - 1, 0)    (mod 12)
+ -> HALT
+
+---------------------------------------------------------
